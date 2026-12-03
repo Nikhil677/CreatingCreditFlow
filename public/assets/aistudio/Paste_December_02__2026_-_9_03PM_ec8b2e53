@@ -1,0 +1,1014 @@
+# CREDITFLOW — COMPLETE NATIVE ANDROID APPLICATION
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a senior Android engineer, Kotlin architect, Jetpack Compose specialist, product designer, database engineer, and QA engineer.
+
+Build **CreditFlow**, a complete, functional, high-quality native Android application for small businesses and shopkeepers in India to manage customer credit (udhaar), outstanding balances, partial payments, due dates, bill photographs, and collection history.
+
+This is an actual Android application development task—not a website design, web prototype, or collection of static mockups.
+
+Your goal is to generate a maintainable Android Studio project that can be built, installed, tested, and developed further.
+
+Prioritize:
+1. Correct financial calculations and reliable record keeping.
+2. A polished, distinctive Android mobile interface.
+3. Simple workflows for busy shopkeepers.
+4. Offline functionality and persistent local data.
+5. Maintainable Kotlin architecture.
+6. Accessibility, reliability, and data safety.
+
+Do not sacrifice financial correctness for visual appearance.
+
+---
+
+## 2. STRICT PLATFORM AND TECHNOLOGY REQUIREMENTS
+
+**Target platform: Android mobile phones only.**
+
+Use the following technology stack:
+
+- Programming language: Kotlin.
+- UI: Jetpack Compose.
+- Design system: Material Design 3, customized to the CreditFlow visual identity.
+- Architecture: MVVM with a clear repository/data layer.
+- Navigation: Navigation Compose.
+- Local database: Room.
+- Asynchronous operations: Kotlin Coroutines and Flow.
+- State management: ViewModel and StateFlow.
+- Preferences: DataStore.
+- Background reminders: WorkManager or the most appropriate Android scheduling API.
+- Image selection: Android Photo Picker / Activity Result APIs.
+- Image loading: Coil for Compose, if needed.
+- Date and currency formatting: Android/Kotlin-compatible locale-aware APIs.
+- Build system: Gradle Kotlin DSL.
+- Dependency management: Version Catalog (`libs.versions.toml`).
+
+Use current stable, mutually compatible Android libraries and SDK configurations available in the build environment. Do not invent dependency versions.
+
+### Absolute restrictions
+
+Do NOT generate:
+- React, Next.js, Angular, Vue or any web frontend.
+- HTML, CSS or JavaScript application code.
+- Flutter or Dart.
+- React Native.
+- Ionic or Capacitor.
+- A PWA or browser-based application.
+- A WebView-based substitute for native screens.
+- A desktop application.
+- A backend web application as the main product.
+- Java source files for application logic.
+
+All application logic and UI must be implemented in Kotlin. Android-required XML configuration files, such as the manifest or resource configuration, are permitted, but do not use XML layouts for the UI.
+
+Use native Android components and APIs wherever possible.
+
+The final deliverable must be a complete Android project, not isolated Kotlin snippets.
+
+---
+
+## 3. PRODUCT OVERVIEW
+
+**Application name:** CreditFlow  
+**Platform:** Android mobile  
+**Primary users:** Indian shopkeepers, local retailers, small-business owners and merchants.
+
+CreditFlow replaces notebooks and manual calculations used to track customer credit.
+
+Shopkeepers must be able to:
+
+- Add a customer.
+- Record a new credit transaction.
+- Add multiple separate credits for the same customer.
+- Record full and partial payments.
+- Track the remaining balance.
+- Set and revise due dates.
+- Identify overdue customers.
+- View complete customer and transaction histories.
+- Attach multiple photographs of bills.
+- Contact customers through the Android phone dialer.
+- View collections over a selected date range.
+- Receive local payment reminders where enabled.
+- Retain financial history even after a transaction is settled.
+
+Use Indian Rupees (₹), Indian number formatting and dates in `DD MMM YYYY` format.
+
+Examples:
+- ₹1,25,000
+- 17 Nov 2026
+
+The app must be usable by a shopkeeper who has little or no technical experience.
+
+---
+
+## 4. VISUAL IDENTITY — STRICT NO-WHITE DESIGN
+
+This requirement is mandatory and must be followed throughout the entire application.
+
+Create a premium, warm, professional financial-app interface using only shades of:
+
+- Beige.
+- Blue and navy.
+- Black and charcoal.
+- Green.
+- Red.
+- Orange.
+
+### Prohibited colours
+
+**Do not use pure white (#FFFFFF), off-white, ivory-white, or generic white Material surfaces anywhere in the UI.**
+
+Do not allow default Material 3 light-theme surfaces to introduce white backgrounds.
+
+Do not use white for:
+- Screen backgrounds.
+- Cards.
+- Dialogs.
+- Bottom sheets.
+- Input fields.
+- Navigation bars.
+- Top app bars.
+- Buttons.
+- Empty states.
+- Loading screens.
+
+Use beige or other approved colours for these surfaces.
+
+### Suggested colour tokens
+
+Use these as the starting design system. You may adjust shades for contrast, but stay within the approved colour families.
+
+| Token | Colour |
+|---|---|
+| Main background | `#E8DDC8` |
+| Primary surface | `#F0E4CF` |
+| Secondary surface | `#D8C8AD` |
+| Deep navy | `#244A73` |
+| Dark navy | `#172B43` |
+| Charcoal | `#242321` |
+| Deep charcoal | `#171716` |
+| Green / success | `#2F7868` |
+| Light green | `#B9D0B5` |
+| Red / overdue | `#B8433E` |
+| Light red | `#E7B7A9` |
+| Orange / warning | `#D97732` |
+| Light orange | `#EBC69B` |
+| Muted text | `#6D655A` |
+| Borders | `#B6A58D` |
+
+### Theme implementation
+
+1. Create a centralized `CreditFlowColorScheme` or equivalent theme definition.
+2. Define all Material 3 color roles explicitly.
+3. Do not rely on default Material 3 colours.
+4. Apply the theme consistently to every screen and component.
+5. Set Android status bar, navigation bar and system-bar icon colours to match the selected theme.
+6. Check dialogs, dropdowns, date pickers, keyboards where controllable, and bottom sheets for accidental white surfaces.
+7. Use dark charcoal or navy text on beige surfaces.
+8. Use beige text on dark navy and charcoal surfaces.
+9. Maintain accessible text contrast.
+10. Use red only for overdue/error states, green for successful/paid states, and orange for warnings or due-soon states.
+
+### Overall visual direction
+
+Create a distinctive warm financial-dashboard aesthetic:
+
+- Warm beige backgrounds.
+- Deep navy headers and prominent financial cards.
+- Charcoal text and icons.
+- Green indicators for received payments.
+- Red indicators for overdue balances.
+- Orange indicators for upcoming collections.
+- Subtle borders and restrained shadows.
+- Clean spacing and carefully aligned financial information.
+
+Avoid:
+- Generic white Material Design templates.
+- Excessive gradients.
+- Excessive rounded cards.
+- Heavy shadows.
+- Unnecessary illustrations.
+- Too many competing accent colours.
+- Tiny financial values.
+- Cluttered dashboards.
+
+Use Roboto or another readable Android-compatible typeface. Large financial amounts must be prominent and easy to read.
+
+The visual system must remain consistent across all screens.
+
+---
+
+## 5. ANDROID APPLICATION ARCHITECTURE
+
+Build the project using a clean, maintainable structure.
+
+Suggested package organization:
+
+- `data/`
+  - `local/`
+  - `dao/`
+  - `entity/`
+  - `repository/`
+  - `mapper/`
+- `domain/`
+  - `model/`
+  - `usecase/`
+- `ui/`
+  - `navigation/`
+  - `theme/`
+  - `components/`
+  - `screens/`
+    - `dashboard/`
+    - `pending/`
+    - `completed/`
+    - `history/`
+    - `customer/`
+    - `credit/`
+    - `payment/`
+    - `settings/`
+- `viewmodel/`
+- `notifications/`
+- `util/`
+
+You may improve this structure if there is a clear architectural reason.
+
+### Architecture rules
+
+- Keep composables focused on presentation.
+- Keep business logic out of UI components.
+- Use ViewModels for screen state and user actions.
+- Use repositories for data access.
+- Use Room DAOs for database operations.
+- Use Kotlin Flow or StateFlow for reactive database updates.
+- Use Coroutines for asynchronous operations.
+- Use dependency injection only if it meaningfully improves maintainability.
+- Avoid unnecessarily complicated abstractions.
+- Do not put the entire app inside `MainActivity.kt`.
+
+Use a single source of truth for financial records.
+
+Every important screen must display data derived from the same persistent data layer.
+
+---
+
+## 6. DATA MODEL AND FINANCIAL INTEGRITY
+
+This is the most important functional part of CreditFlow.
+
+Design the database carefully before implementing the screens.
+
+### A. Customer
+
+Each customer must be a unique record.
+
+Fields:
+- Customer ID.
+- Customer name.
+- Phone number (optional).
+- Created date.
+- Updated date.
+- Active/archived status.
+
+A customer can have multiple credit transactions.
+
+Do not create duplicate customer records when adding another credit to an existing customer.
+
+### B. CreditTransaction
+
+Every new credit must create a separate transaction.
+
+Fields:
+- Transaction ID.
+- Customer ID.
+- Original credit amount.
+- Creation date.
+- Original due date.
+- Current due date.
+- Notes (optional).
+- Current status.
+- Archived/deleted state if applicable.
+
+Each transaction must retain its own payment history and bill attachments.
+
+### C. PaymentRecord
+
+Each payment must be stored as a new permanent record.
+
+Fields:
+- Payment ID.
+- Credit transaction ID.
+- Customer ID.
+- Amount received.
+- Payment date.
+- Notes (optional).
+- Creation timestamp.
+
+Never overwrite an earlier payment when recording a new payment.
+
+### D. DueDateChange
+
+Maintain due-date history.
+
+Fields:
+- Change ID.
+- Credit transaction ID.
+- Previous due date.
+- New due date.
+- Change timestamp.
+
+Never replace the original due date with a revised due date.
+
+### E. BillAttachment
+
+Fields:
+- Attachment ID.
+- Credit transaction ID.
+- Local image URI or managed local file reference.
+- Creation timestamp.
+
+Allow multiple bill photographs per credit transaction.
+
+Use Android Photo Picker or another appropriate system-supported picker. Do not request broad storage permissions unnecessarily.
+
+Ensure attachments remain accessible after the app restarts. Handle URI permissions or copy selected images into app-managed storage safely.
+
+### Financial calculations
+
+For each credit transaction:
+
+`Outstanding = Original Credit Amount - Sum of Payments`
+
+For each customer:
+
+`Total Outstanding = Sum of all transaction outstanding balances`
+
+`Total Credit = Sum of original credit amounts`
+
+`Total Received = Sum of payment records`
+
+Use `Long` values in paise or another exact monetary representation. Never use floating-point types for financial calculations.
+
+Validate all amounts and prevent negative balances unless a separately designed and confirmed overpayment workflow is implemented.
+
+Perform financial updates safely using Room transactions where appropriate.
+
+### Payment statuses
+
+- Upcoming: A pending transaction whose due date is in the future and not within the due-soon threshold.
+- Due Soon: A pending transaction whose due date is approaching.
+- Overdue: A transaction with a positive outstanding balance and a past due date.
+- Partially Paid: Some amount has been received and a balance remains.
+- Fully Paid: Outstanding balance is zero.
+
+A fully paid transaction must remain in history.
+
+A customer belongs in Pending if at least one transaction has an outstanding balance. A customer belongs in Completed only when all their transactions have zero outstanding balance.
+
+Keep transaction-level and customer-level statuses distinct.
+
+---
+
+## 7. PRIMARY NAVIGATION
+
+Create four primary destinations using a native Material 3 bottom navigation bar:
+
+1. Home.
+2. Pending.
+3. Completed.
+4. History.
+
+Add a prominent floating action button or equivalent primary action labelled **+ New Credit**.
+
+The navigation bar must:
+- Remain consistent across primary destinations.
+- Use selected and unselected states clearly.
+- Respect Android system navigation insets.
+- Use the approved palette.
+- Avoid white backgrounds.
+
+Use Navigation Compose with appropriate back-stack behaviour.
+
+---
+
+## 8. SCREEN REQUIREMENTS
+
+### SCREEN 1 — HOME DASHBOARD
+
+The dashboard is the main landing screen.
+
+The shopkeeper must understand the current credit position within a few seconds.
+
+**Top app bar**
+- CreditFlow brand mark and app name.
+- Settings/profile action if appropriate.
+- Keep it uncluttered.
+
+**Financial overview**
+
+Display three summary cards:
+
+1. Total Outstanding.
+   - Total amount customers currently owe.
+   - Example: ₹2,45,000.
+
+2. Pending Customers.
+   - Number of customers with positive outstanding balances.
+   - Example: 24.
+
+3. Overdue Customers.
+   - Number of customers with overdue balances.
+   - Example: 6.
+   - Use the approved red accent.
+
+**Collection Summary**
+
+Display:
+- Amount received during selected date range.
+- Start date.
+- End date.
+- Date-range selection.
+- Optional comparison with the previous period.
+
+Important: calculate this using payment dates, not credit creation dates.
+
+**Pending Collections**
+
+Show a compact list of customers requiring attention.
+
+Each item:
+- Customer name.
+- Outstanding balance.
+- Next due date.
+- Overdue / Due Soon / Upcoming status.
+- Quick call action.
+- View details action.
+
+Prioritize overdue customers.
+
+Include View All to open Pending.
+
+**Quick action**
+
+Provide a prominent New Credit action.
+
+**Empty state**
+
+If no outstanding credit exists, display:
+- "You're all caught up!"
+- "No outstanding customer payments."
+- A New Credit action.
+
+---
+
+### SCREEN 2 — PENDING CREDITS
+
+Show customers with at least one outstanding credit transaction.
+
+Display:
+- Total outstanding amount.
+- Number of pending customers.
+- Search field.
+- Sort and filter actions.
+
+Customer cards must contain:
+- Customer name.
+- Total outstanding.
+- Next due date.
+- Payment status.
+- Number of active credit transactions.
+- Call action.
+- Update Payment action.
+- More options.
+
+Sorting:
+- Highest outstanding.
+- Oldest due date.
+- Newest credit.
+
+Filters:
+- Overdue.
+- Due Soon.
+- Upcoming.
+
+Tapping a card opens Customer Details.
+
+Tapping Update Payment opens the payment workflow.
+
+Tapping Call opens the Android phone dialer using the saved number. Prefer `ACTION_DIAL` so the user confirms the call.
+
+More options:
+- View details.
+- Add new credit.
+- Edit customer.
+- Archive customer.
+
+Do not silently delete financial history.
+
+---
+
+### SCREEN 3 — COMPLETED
+
+Show customers whose total outstanding balance is zero.
+
+Each card must show:
+- Customer name.
+- Total credit.
+- Total received.
+- Number of transactions.
+- Final settlement date.
+- Fully Paid status.
+
+Tapping a customer opens their completed account details.
+
+Allow access to:
+- Original credits.
+- Individual payment records.
+- Partial payment history.
+- Bill photographs.
+
+Completed customers must remain available in History.
+
+---
+
+### SCREEN 4 — CREDIT HISTORY
+
+Create a chronological financial record book.
+
+Display:
+- Number of recorded transactions.
+- Credits issued.
+- Payments received.
+- Outstanding amount where relevant.
+
+Clearly distinguish credits from payments.
+
+Each history item:
+- Customer name.
+- Event type: Credit Added / Payment Received / Due Date Changed.
+- Amount where relevant.
+- Date.
+- Associated credit transaction.
+- Balance after the event, where applicable.
+
+Search by customer name.
+
+Filters:
+- Date range.
+- Transaction type.
+- Payment status.
+- Customer.
+
+Opening an item must show complete details, including original due date, payments, remaining balance, revised due dates and bill photographs.
+
+Never overwrite historical events.
+
+---
+
+### SCREEN 5 — NEW CREDIT
+
+Make this workflow fast and simple.
+
+Fields:
+
+**Customer**
+- Select existing customer.
+- Add new customer.
+- Search by name.
+- Show phone number when available.
+- Avoid duplicate customer records.
+
+**New customer details**
+- Name (required).
+- Phone number (optional).
+
+**Credit details**
+- Amount (required).
+- Due date (required).
+- Optional notes.
+- Optional multiple bill photographs.
+
+Use a numeric keyboard for the amount.
+
+Display the amount in Indian Rupee format.
+
+On Save Credit:
+- Validate all fields.
+- Create a separate CreditTransaction.
+- Associate it with the selected Customer.
+- Store selected bill attachments.
+- Update customer-level totals.
+- Display a success state.
+- Offer View Customer and Add Another Credit.
+
+If the customer already has previous credit, add a new transaction rather than merging transactions.
+
+---
+
+### SCREEN 6 — CUSTOMER DETAILS
+
+Display:
+
+**Customer header**
+- Name.
+- Phone number.
+- Call action.
+- More options.
+
+**Financial summary**
+- Total Credit Taken.
+- Total Received.
+- Outstanding Balance.
+- Next Due Date.
+
+Make Outstanding Balance the most prominent value.
+
+**Primary actions**
+- Add New Credit.
+- Update Payment.
+- Call Customer.
+
+**Credit transaction list**
+
+Display a separate card for each transaction.
+
+Each card:
+- Transaction reference.
+- Original amount.
+- Credit date.
+- Original due date.
+- Current due date.
+- Total received.
+- Remaining balance.
+- Status.
+
+Allow expansion to view payments, due-date revisions and bill photographs.
+
+**Payment timeline**
+
+Show:
+- Amount received.
+- Payment date.
+- Associated credit transaction.
+- Remaining balance after payment.
+
+**Bill photographs**
+
+Show thumbnails and provide a full-screen image viewer.
+
+**Customer management**
+
+Allow editing customer name and phone number.
+
+Provide archive/deactivation rather than destructive deletion when financial history exists.
+
+---
+
+### SCREEN 7 — RECORD PAYMENT
+
+This must be one of the fastest workflows in the app.
+
+Display:
+- Customer name.
+- Customer total outstanding.
+- Outstanding balance of the selected transaction.
+
+If multiple credit transactions exist, require the user to select the transaction being paid.
+
+Show for each selectable transaction:
+- Reference.
+- Original amount.
+- Previous payments.
+- Remaining balance.
+- Due date.
+
+Payment form:
+- Amount received (required).
+- Payment date (defaults to today).
+- Notes (optional).
+
+Use a large numeric input.
+
+Show live calculation:
+
+Previous Outstanding  
+− Payment Received  
+= Remaining Balance
+
+If balance remains:
+- Show Remaining Payment.
+- Show current due date.
+- Allow optional revised due date.
+
+Preserve the original due date and all previous due-date changes.
+
+Validation:
+- No zero or negative payments.
+- No payment greater than selected transaction outstanding.
+- No saving without a valid amount.
+- No accidental double submission.
+
+On confirmation:
+- Save a new PaymentRecord.
+- Update derived balances.
+- Update transaction and customer status.
+- Display a success screen or confirmation.
+
+If transaction balance becomes zero, mark that transaction Fully Paid.
+
+If all customer transactions become zero, move the customer to Completed. Otherwise keep the customer in Pending.
+
+Never delete or overwrite earlier payments.
+
+---
+
+### SCREEN 8 — DATE RANGE SELECTION
+
+Provide a reusable date-range selector.
+
+Quick selections:
+- Today.
+- Last 7 Days.
+- Last 30 Days.
+- This Month.
+- Previous Month.
+- Custom Range.
+
+Allow start and end date selection.
+
+Buttons:
+- Apply.
+- Cancel.
+
+Validate that end date is not before start date.
+
+Use `DD MMM YYYY`.
+
+Collection totals must be based on payment dates.
+
+---
+
+### SCREEN 9 — SEARCH AND FILTER
+
+Use consistent search and filter components throughout the app.
+
+Search:
+- Customer name.
+- Immediate results.
+- Clear-search action.
+- No-results state.
+
+Filters:
+- Overdue.
+- Due Soon.
+- Upcoming.
+- Fully Paid.
+- Partially Paid.
+- Date range.
+- Transaction type.
+
+Use bottom sheets or compact panels.
+
+Provide Apply Filters and Clear All.
+
+---
+
+### SCREEN 10 — SETTINGS
+
+Create a simple Android settings screen with:
+- Shop/business name (optional).
+- Currency display: INR (₹).
+- Reminder preferences.
+- Notification permission status.
+- Default due-soon threshold.
+- Data export and backup options only when implemented.
+- About CreditFlow.
+- App version.
+
+Do not show non-functional settings.
+
+---
+
+## 9. NOTIFICATIONS AND REMINDERS
+
+Implement local reminders only after the core credit and payment workflows are working.
+
+Use an appropriate Android scheduling API.
+
+Allow the shopkeeper to:
+- Enable or disable reminders.
+- Receive reminders for upcoming due dates.
+- Receive reminders for overdue balances.
+- Configure reminder timing.
+
+Use notification channels and request notification permission where required by the Android version.
+
+Do not promise exact-to-the-minute delivery if Android battery optimization or scheduling restrictions prevent it.
+
+Recalculate or reschedule reminders when a payment or due-date change occurs.
+
+Cancel reminders for fully paid transactions.
+
+---
+
+## 10. DATA SAFETY AND PRIVACY
+
+CreditFlow stores sensitive customer and financial information.
+
+Requirements:
+- Store records locally using Room.
+- Do not log customer names, phone numbers, payment amounts or private image URIs.
+- Request only permissions actually needed.
+- Use Android Photo Picker where possible.
+- Do not request broad storage access without a valid requirement.
+- Keep bill photographs in app-managed storage or safely persisted content URIs.
+- Do not transmit customer data to external services.
+- Do not add analytics or advertising SDKs.
+- Do not add cloud services unless explicitly requested.
+- Use safe database operations and validation.
+- Provide clear confirmation before archive or destructive actions.
+- Preserve financial history.
+
+Design export and backup features so they can be implemented safely, but do not present them as working until they are actually implemented and tested.
+
+---
+
+## 11. SAMPLE DATA
+
+Use realistic Indian customer names and consistent sample values.
+
+Examples:
+
+- Ramesh Kumar — ₹40,000 outstanding.
+- Suresh Patel — ₹15,500 outstanding.
+- Mahesh Sharma — ₹8,000 outstanding.
+- Rajesh Gupta — fully settled ₹25,000.
+- Sunil Jain — ₹32,000 outstanding.
+
+Include:
+- One customer with a single unpaid transaction.
+- One customer with multiple transactions.
+- One partially paid transaction.
+- One overdue transaction.
+- One fully settled customer.
+
+Use dates around November 2026 for sample data.
+
+All totals must be mathematically consistent across the dashboard, lists, transaction screens and history.
+
+Sample data must be clearly separated from real user data. Provide a sensible first-launch experience without permanently inserting fake financial records into a real user's account.
+
+---
+
+## 12. ANDROID UX REQUIREMENTS
+
+- Design for Android phone screens first.
+- Support small and large phone sizes.
+- Use responsive Compose layouts.
+- Use touch targets preferably at least 48dp.
+- Respect status bar, navigation bar and display cutouts.
+- Use native Android back navigation.
+- Use numeric keyboards for money inputs.
+- Keep primary actions reachable with one hand.
+- Use appropriate bottom sheets and dialogs.
+- Avoid horizontal scrolling for essential financial information.
+- Show loading, empty, success and error states.
+- Use clear validation messages.
+- Ensure text remains readable at larger system font sizes.
+- Support screen readers with meaningful content descriptions.
+- Use stable list keys and efficient lazy lists.
+- Preserve screen state appropriately during configuration changes.
+
+---
+
+## 13. FUNCTIONAL ACCEPTANCE CRITERIA
+
+The application is not complete merely because the screens look attractive.
+
+Verify the following scenarios:
+
+1. Add a new customer and create their first credit.
+2. Add a second credit to the same customer without creating a duplicate customer.
+3. Confirm the customer balance equals the sum of all transaction balances.
+4. Record a partial payment against one selected transaction.
+5. Confirm the remaining balance is correct.
+6. Record another payment against the same transaction.
+7. Fully settle one transaction while another remains pending.
+8. Confirm the customer remains Pending until all transactions are settled.
+9. Fully settle the customer's final outstanding transaction.
+10. Confirm the customer appears in Completed.
+11. Confirm all previous credit and payment events remain in History.
+12. Change a due date and confirm the original date remains visible in history.
+13. Attach multiple bill photographs and verify they remain accessible after restarting the app.
+14. Change the dashboard collection date range and verify the amount uses payment dates.
+15. Search and filter customers correctly.
+16. Close and reopen the app and confirm data persists.
+17. Attempt invalid payment amounts and verify that they are rejected.
+18. Verify that deleting or archiving a customer cannot silently destroy financial history.
+
+Create unit tests for monetary calculations and business rules. Add database/repository tests where practical.
+
+Fix build errors and test failures rather than hiding them.
+
+---
+
+## 14. IMPLEMENTATION PROCESS
+
+Do not generate a single giant file or a static UI prototype.
+
+Work in the following order:
+
+### Phase 1 — Project foundation
+- Create the native Android Kotlin project.
+- Configure Gradle and dependencies.
+- Create the application theme and strict no-white palette.
+- Set up navigation.
+- Establish the package structure.
+- Build and verify the project.
+
+### Phase 2 — Database and business logic
+- Create Room entities, DAOs and database.
+- Implement repositories.
+- Implement exact monetary calculations.
+- Implement customer and transaction status rules.
+- Add unit tests for financial logic.
+- Verify data persistence.
+
+### Phase 3 — Main application screens
+- Implement Home.
+- Implement Pending.
+- Implement Completed.
+- Implement History.
+- Implement Customer Details.
+- Connect screens to real database data.
+
+### Phase 4 — Financial workflows
+- Implement New Credit.
+- Implement existing customer selection.
+- Implement Record Payment.
+- Implement partial and full payment.
+- Implement due-date revision history.
+- Implement bill photo attachments.
+
+### Phase 5 — Supporting functionality
+- Implement search and filters.
+- Implement date-range selection.
+- Implement settings.
+- Implement local reminders.
+- Implement archive safeguards.
+
+### Phase 6 — Quality assurance
+- Build the complete app.
+- Fix compilation and runtime errors.
+- Test all major workflows.
+- Verify calculations and persistence.
+- Inspect every screen in the Android emulator.
+- Fix visual inconsistencies and accidental white surfaces.
+- Verify that the app remains usable on different Android phone sizes.
+
+Do not claim a feature is complete if it is only represented by a button or placeholder.
+
+If a feature cannot be completed, clearly identify what is missing and why.
+
+---
+
+## 15. PROJECT QUALITY AND DELIVERABLES
+
+Generate:
+
+1. Complete Android Studio project.
+2. Kotlin source files organized by responsibility.
+3. Jetpack Compose screens and reusable components.
+4. Room database, entities, DAOs and repositories.
+5. ViewModels and state management.
+6. Navigation implementation.
+7. Theme and colour system.
+8. Required Android manifest and resources.
+9. Unit tests for important financial logic.
+10. README with setup and build instructions.
+
+Before finishing:
+- Run the available Gradle build.
+- Resolve compilation errors.
+- Verify that the Android emulator launches the application.
+- Check all primary navigation destinations.
+- Test the core credit and payment flows.
+- Inspect the generated code and remove unused or placeholder components.
+- Ensure there is no web application or cross-platform code in the project.
+
+### Final non-negotiable requirements
+
+- Native Android mobile application only.
+- Kotlin application code only.
+- Jetpack Compose UI.
+- Room local persistence.
+- Offline-first core functionality.
+- Exact financial calculations.
+- Separate customer and credit transaction records.
+- Permanent payment history.
+- Strict no-white visual design.
+- Beige, blue, charcoal/black, green, red and orange palette only.
+- Complete, connected, functional screens.
+- Maintainable Android Studio project.
+
+**FINAL OBJECTIVE:** Build CreditFlow as a polished, reliable, offline-first native Android application that an Indian shopkeeper can use every day to manage customer udhaar and collections confidently.

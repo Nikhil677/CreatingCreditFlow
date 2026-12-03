@@ -1,0 +1,6 @@
+{
+  "name": "CreditFlow",
+  "description": "Offline-first customer credit (udhaar), payment tracking, and collection ledger for Indian shopkeepers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

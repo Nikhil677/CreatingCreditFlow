@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CreditFlow</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_pending">Pending</string>
+    <string name="nav_completed">Completed</string>
+    <string name="nav_history">History</string>
+    <string name="action_new_credit">New Credit</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_total_outstanding">Total Outstanding</string>
+    <string name="dashboard_pending_customers">Pending Customers</string>
+    <string name="dashboard_overdue_customers">Overdue Customers</string>
+    <string name="dashboard_collection_summary">Collection Summary</string>
+    <string name="dashboard_pending_collections">Pending Collections</string>
+    <string name="dashboard_view_all">View All</string>
+    <string name="dashboard_empty_title">You\'re all caught up!</string>
+    <string name="dashboard_empty_subtitle">No outstanding customer payments.</string>
+    <string name="dashboard_try_sample_data">Explore with Sample Data</string>
+    <string name="dashboard_change_range">Change Range</string>
+    <string name="dashboard_sample_banner">Sample data active. Clear anytime in Settings.</string>
+
+    <!-- Statuses -->
+    <string name="status_overdue">Overdue</string>
+    <string name="status_due_soon">Due Soon</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_partially_paid">Partially Paid</string>
+    <string name="status_fully_paid">Fully Paid</string>
+
+    <!-- Common Actions & Content Descriptions -->
+    <string name="action_call">Call</string>
+    <string name="action_update_payment">Update Payment</string>
+    <string name="action_view_details">View Details</string>
+    <string name="action_add_credit">Add New Credit</string>
+    <string name="action_edit_customer">Edit Customer</string>
+    <string name="action_archive_customer">Archive Customer</string>
+    <string name="action_restore_customer">Restore Customer</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_save">Save</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="cd_more_options">More customer options</string>
+    <string name="cd_call_customer">Call customer</string>
+    <string name="cd_bill_photo">Bill photograph</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Validation Messages -->
+    <string name="error_customer_name_required">Please enter the customer\'s name.</string>
+    <string name="error_select_customer">Please select or add a customer.</string>
+    <string name="error_invalid_amount">Enter an amount greater than ₹0.</string>
+    <string name="error_payment_exceeds_balance">Payment cannot exceed the remaining transaction balance.</string>
+    <string name="error_select_transaction">Please select which credit transaction is being paid.</string>
+    <string name="error_invalid_date_range">End date cannot be earlier than start date.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Collection Reminders</string>
+    <string name="notification_channel_description">Reminders for upcoming due dates and overdue customer balances.</string>
+</resources>
